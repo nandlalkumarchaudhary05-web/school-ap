@@ -1,6 +1,7 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>U.M.V. Karuna</title>
+<title>U.M.V. Karuna</title><link rel="manifest" href="manifest.json">
+
 <meta name="claude:search" content="Hindi school app demo for U.M.V. Karuna with student, principal, class teacher and subject teacher views: messages, class work, online tests, attendance, results, leave, homework, notes and chat. Entries are saved on this device.">
 <style>
 :root{color-scheme:light;--bg:#dcefff;--card:#fff;--ink:#0b1f5c;--bar:#0d3fc4}
@@ -89,4 +90,9 @@ function settings(){page("बदलाव करें");const n=inp("स्क�
 btn("Save करें",()=>{const rows=v=>v.split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(r=>r[0]&&r[1]);const st=rows(s.value).map(r=>[+r[0],r[1]]),te=rows(t.value).map(r=>[r[0],r[1]]);
 if(!st.length||!te.length||st.some(r=>!r[0])||new Set(st.map(r=>r[0])).size<st.length)return alertBox("रोल नंबर अलग-अलग अंकों में लिखें।");D.school=n.value||D.school;D.students=st;D.teachers=te;save();login()},"go")}
 $("out").onclick=login;login();
-</script></body></html>
+</script></body><script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</html>
